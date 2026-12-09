@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Tech Analysis | Digitalization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Modern Tech Palette */
+            --bg-body: #f4f7fb;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent: #0055ff;
+            --accent-hover: #0044cc;
+            --border-color: #e2e8f0;
+            --border-focus: #0055ff;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.2s ease;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            --success: #10b981;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            font-size: 15px;
+        }
+
+        /* --- TOP NAVIGATION --- */
+        .top-nav {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text-main);
+        }
+
+        .logo-mark {
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0, 85, 255, 0.4);
+        }
+
+        .save-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .save-status.saving {
+            color: var(--accent);
+        }
+
+        .save-status svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* --- HERO HEADER --- */
+        .hero {
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 85, 255, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 85, 255, 0.1), transparent 25%);
+            color: #fff;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-logos {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 10rem;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #93c5fd;
+            margin-bottom: 1rem;
+            background: rgba(255,255,255,0.05);
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* --- NOTICE --- */
+        .notice-wrapper {
+            max-width: 900px;
+            margin: -1.5rem auto 2rem;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .notice {
+            background: var(--surface);
+            padding: 1.25rem 1.5rem;
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--accent);
+            color: var(--text-muted);
+        }
+
+        .notice strong { color: var(--text-main); font-weight: 700; display: block; margin-bottom: 0.25rem; }
+
+        /* --- APP CONTAINER & TABS --- */
+        .app-container { max-width: 900px; margin: 0 auto; padding: 0 2rem 2rem; }
+
+        .tabs-container {
+            display: flex;
+            gap: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 3rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1.2rem 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover { color: var(--text-main); }
+        .tab-btn.active { color: var(--text-main); }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0; width: 100%; height: 3px;
+            background: var(--accent);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab-panel { display: none; animation: fadeIn 0.3s ease forwards; }
+        .tab-panel.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- FORM ELEMENTS --- */
+        .section-header { margin-bottom: 2.5rem; }
+        .section-header h2 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+        .section-header p { color: var(--text-muted); font-size: 1rem; }
+
+        .question-block { margin-bottom: 2.5rem; }
+        .question-block label { display: block; font-weight: 600; font-size: 1rem; margin-bottom: 0.75rem; color: var(--text-main); }
+        .question-block .hint { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+
+        input[type="text"], textarea {
+            width: 100%; background: var(--surface); border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm); padding: 1rem; font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem; color: var(--text-main); transition: var(--transition); box-shadow: var(--shadow-sm);
+        }
+
+        input:focus, textarea:focus {
+            outline: none; border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.1);
+        }
+
+        textarea { resize: vertical; min-height: 120px; line-height: 1.6; margin-bottom: 0.5rem; }
+
+        /* --- COMPLEX SOURCE SECTION --- */
+        .source-section {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .source-section-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .source-methods {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: stretch;
+        }
+
+        .method-box {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .method-header {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .method-header svg { width: 14px; height: 14px; fill: currentColor; }
+
+        .method-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .source-field label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .source-field input {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 0.75rem;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            box-shadow: none;
+        }
+
+        .source-field input:focus {
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        .method-divider {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .method-divider::before, .method-divider::after {
+            content: '';
+            width: 1px;
+            flex-grow: 1;
+            background: var(--border-color);
+            margin: 0.5rem 0;
+        }
+
+        /* --- GROUPINGS --- */
+        .group-box {
+            background: #fff; border: 1px solid var(--border-color);
+            border-radius: var(--radius); padding: 2rem; margin-bottom: 2rem; box-shadow: var(--shadow-sm);
+        }
+        .group-title {
+            font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem;
+            padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); color: var(--text-main); letter-spacing: -0.01em;
+        }
+        .divider { height: 1px; background: var(--border-color); margin: 2rem 0; border: none; }
+
+        /* --- LOGO CARDS --- */
+        .logo-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem; margin-bottom: 2rem;
+        }
+        .logo-card {
+            background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+            padding: 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; box-shadow: var(--shadow-sm); transition: var(--transition);
+        }
+        .logo-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .logo-card img { height: 40px; margin-bottom: 1rem; object-fit: contain; }
+        .logo-card span { font-size: 0.85rem; font-weight: 600; color: var(--text-main); }
+
+        /* --- DEVICE TABLE --- */
+        .table-responsive { overflow-x: auto; margin-top: 1.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+        th { background: #f8fafc; padding: 1rem; font-weight: 700; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
+        td { padding: 1rem; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f8fafc; }
+        .badge { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+        .badge-high { background: #dcfce7; color: #166534; }
+        .badge-med { background: #fef9c3; color: #854d0e; }
+        .badge-low { background: #fee2e2; color: #991b1b; }
+
+        /* --- BUTTONS & NAV --- */
+        .btn-link { color: var(--accent); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.95rem; }
+        .btn-link:hover { text-decoration: underline; }
+
+        .bottom-controls {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color);
+        }
+        .nav-btn {
+            background: var(--surface); color: var(--text-main); border: 1px solid var(--border-color);
+            padding: 0.8rem 1.5rem; border-radius: var(--radius-sm); font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: var(--transition);
+            display: flex; align-items: center; gap: 0.5rem; box-shadow: var(--shadow-sm);
+        }
+        .nav-btn:hover { background: #f8fafc; border-color: var(--text-muted); }
+        .nav-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .nav-btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+        .export-section { max-width: 900px; margin: 0 auto 4rem; padding: 0 2rem; text-align: center; }
+        .export-btn {
+            background: var(--text-main); color: #fff; border: none; padding: 1rem 2.5rem;
+            border-radius: var(--radius); font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: var(--transition);
+            box-shadow: var(--shadow-md); display: inline-flex; align-items: center; gap: 0.75rem;
+        }
+        .export-btn:hover { background: #1e293b; transform: translateY(-2px); }
+
+        /* --- CHECKLIST --- */
+        .checklist { background: #f8fafc; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 1.5rem; margin-top: 2rem; }
+        .checklist strong { font-size: 1rem; color: var(--text-main); }
+        .checklist ul { list-style: none; padding: 0; margin-top: 1rem; }
+        .checklist li { position: relative; padding-left: 1.75rem; margin-bottom: 0.6rem; font-size: 0.95rem; color: var(--text-muted); }
+        .checklist li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+
+        /* --- INTERACTIVE RUBRIC TABLE --- */
+        .rubric-table th { background: var(--text-main); color: #fff; text-align: center; }
+        .rubric-table th:first-child { text-align: left; }
+        .rubric-table td { text-align: center; vertical-align: top; padding: 1.5rem 1rem; }
+        .rubric-table td:first-child { text-align: left; padding: 1.5rem; }
+        .rubric-step { font-weight: 800; font-size: 0.95rem; color: var(--text-main); display: block; margin-bottom: 0.25rem; }
+        .rubric-criteria { font-weight: 700; color: var(--accent); display: block; margin-bottom: 0.25rem; }
+        .rubric-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; line-height: 1.4; display: block; }
+        
+        /* Rubric Descriptor Text */
+        .rubric-descriptor {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            text-align: left;
+            height: 100%;
+            display: block;
+        }
+
+        /* Custom Radio Buttons */
+        .rubric-radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        
+        .rubric-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            transition: var(--transition);
+            background: #fff;
+        }
+
+        .rubric-option:hover { border-color: var(--accent); }
+        
+        .rubric-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .rubric-option .checkmark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .rubric-option input[type="radio"]:checked ~ .checkmark {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .rubric-label-text {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+
+        .rubric-option input[type="radio"]:checked ~ .rubric-label-text {
+            color: var(--accent);
+        }
+
+        /* Print state for radios */
+        .print-radio-indicator { display: none; }
+
+        /* ========================================================= */
+        /* PRINT STYLES (Ensure NOTHING is cut off)                  */
+        /* ========================================================= */
+        @media print {
+            @page { margin: 1.5cm; size: A4; }
+            body { background: #fff !important; font-size: 10pt; color: #000; }
+            .top-nav, .tabs-container, .save-status, .bottom-controls, .export-section { display: none !important; }
+            .hero { background: none !important; color: #000 !important; padding: 0 0 1rem 0; border-bottom: 2px solid #000; margin-bottom: 1.5rem; text-align: left; }
+            .hero h1 { color: #000 !important; -webkit-text-fill-color: #000 !important; font-size: 24pt; margin-bottom: 0.5rem; }
+            .hero p, .hero-tag, .hero-bg-logos { display: none !important; }
+            .notice-wrapper { margin: 0 0 1.5rem 0 !important; padding: 0 !important; }
+            .notice { box-shadow: none !important; border: 1px solid #ccc !important; border-left: 4px solid #000 !important; background: #fff !important; font-size: 9pt; }
+            
+            .tab-panel { display: block !important; page-break-after: always; opacity: 1 !important; animation: none !important; margin-bottom: 1.5rem; }
+            .tab-panel:last-child { page-break-after: auto; }
+            
+            .group-box { border: 1px solid #ddd !important; box-shadow: none !important; page-break-inside: avoid; padding: 1rem !important; margin-bottom: 1rem; }
+            .group-title { font-size: 12pt; margin-bottom: 0.5rem; padding-bottom: 0.5rem; }
+            
+            /* Ensure all text inputs and textareas expand and show full text */
+            input[type="text"], textarea {
+                border: none !important; 
+                border-bottom: 1px solid #999 !important; 
+                background: transparent !important;
+                padding: 0.2rem 0 !important; 
+                box-shadow: none !important; 
+                resize: none !important;
+                height: auto !important; 
+                min-height: auto !important; 
+                overflow: visible !important; /* Prevents cutting off */
+                font-size: 10pt !important; 
+                color: #000 !important; 
+                font-family: 'Plus Jakarta Sans', sans-serif !important;
+                border-radius: 0 !important;
+                white-space: pre-wrap !important; /* Preserves line breaks */
+                word-wrap: break-word !important;
+            }
+            
+            textarea { margin-bottom: 0.5rem; }
+            
+            .source-section {
+                border: 1px solid #ccc !important;
+                background: #fafafa !important;
+                padding: 0.5rem !important;
+                page-break-inside: avoid;
+                margin-top: 0.5rem;
+            }
+            .source-section-title { border-bottom: none; font-size: 8pt; margin-bottom: 0.25rem; }
+            
+            .source-methods { display: block; }
+            .method-box { border: 1px solid #ddd !important; background: #fff !important; padding: 0.5rem !important; margin-bottom: 0.5rem; }
+            .method-header { font-size: 7pt; margin-bottom: 0.2rem; }
+            .source-field { margin-bottom: 0.25rem; }
+            .source-field label { font-size: 7pt; display: inline-block; width: 70px; color: #666; }
+            .source-field input { display: inline-block; width: calc(100% - 80px); border-bottom: 1px dotted #999 !important; font-size: 8pt !important; }
+            .method-divider { display: block; text-align: center; font-size: 7pt; margin: 0.2rem 0; color: #999; }
+            .method-divider::before, .method-divider::after { display: none; }
+            
+            .question-block { page-break-inside: avoid; margin-bottom: 1rem; }
+            
+            /* Rubric Print Adjustments */
+            .rubric-table { page-break-inside: auto; }
+            .rubric-table tr { page-break-inside: avoid; page-break-after: auto; }
+            .rubric-table th { background: #eee !important; color: #000 !important; border: 1px solid #ccc; padding: 0.5rem; font-size: 8pt;}
+            .rubric-table td { border: 1px solid #ccc; padding: 0.5rem; text-align: left;}
+            .rubric-desc-text { font-size: 8pt; color: #333 !important; display: block; margin-bottom: 0.5rem; }
+            
+            /* Rubric Radio Print Hack */
+            .rubric-radio-group { display: none !important; } /* Hide interactive radios */
+            .print-radio-indicator { 
+                display: inline-flex; 
+                align-items: center;
+                justify-content: center;
+                width: 16px; 
+                height: 16px; 
+                border: 1px solid #666; 
+                border-radius: 50%; 
+                font-size: 10px;
+                margin-top: 0.5rem;
+            }
+            /* JS will handle adding the checkmark visually before print */
+            .print-radio-indicator.checked::after { content: '✓'; font-weight: bold; }
+
+            .table-responsive { overflow: visible; border: none; }
+            th { background: #eee; border: 1px solid #ccc; font-size: 8pt; padding: 0.5rem;}
+            td { border: 1px solid #ccc; font-size: 8pt; padding: 0.5rem;}
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero { padding: 4rem 1.5rem; }
+            .app-container { padding: 0 1rem 2rem; }
+            .tabs-container { gap: 1rem; }
+            .bottom-controls { flex-direction: column; gap: 1rem; }
+            .nav-btn { width: 100%; justify-content: center; }
+            
+            .source-methods { grid-template-columns: 1fr; }
+            .method-divider { flex-direction: row; margin: 0.5rem 0; }
+            .method-divider::before, .method-divider::after { width: 100%; height: 1px; margin: 0 0.5rem; }
+            
+            .rubric-table th, .rubric-table td { font-size: 0.75rem; padding: 0.5rem; }
+            .rubric-option { width: 24px; height: 24px; }
+            .rubric-descriptor { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <div class="logo">
+        <div class="logo-mark"></div>
+        Digitalization · 4th ESO
+    </div>
+    <div class="save-status" id="saveStatus">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span id="saveText">Progress saved securely</span>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-bg-logos">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.8l1.2-2.1c.1-.2 0-.4-.1-.5s-.4-.1-.5 0l-1.2 2.1c-1.2-.5-2.6-.8-4-.8s-2.8.3-4 .8L7.8 7.2c-.2-.2-.4-.2-.5 0-.2.1-.2.3-.1.5l1.2 2.1c-2.2 1-3.7 2.9-3.7 5.1 0 3.1 3.4 5.6 7.3 5.6s7.3-2.5 7.3-5.6c0-2.2-1.5-4.1-3.7-5.1zM9 15.1c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm6 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm3.5-11c-.828 0-1.5-.672-1.5-1.5s.672-1.5 1.5-1.5 1.5.672 1.5 1.5-.672 1.5-1.5 1.5zm-7 0C7.672 9 7 8.328 7 7.5S7.672 6 8.5 6 10 6.672 10 7.5 9.328 9 8.5 9zM12 18c-3.314 0-6-2.686-6-6s2.686-6 6-6 6 2.686 6 6-2.686 6-6 6z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+    </div>
+    <div class="hero-content">
+        <span class="hero-tag">Research & Development Project</span>
+        <h1>Mobile Tech Investigators</h1>
+        <p>Analyze the current mobile market, evaluate hardware specifications, and construct a professional Buyer's Guide.</p>
+    </div>
+</header>
+
+<div class="notice-wrapper">
+    <div class="notice">
+        <strong>Notice regarding academic integrity:</strong> You may collaborate in pairs or groups for the research phase. However, <u>each student must complete and submit their own individual document</u>. Copying is strictly prohibited.
+    </div>
+</div>
+
+<div class="app-container">
+    <!-- TABS -->
+    <div class="tabs-container">
+        <button class="tab-btn active" data-tab="tab-phase1">01 / Core Concepts</button>
+        <button class="tab-btn" data-tab="tab-phase2">02 / Market Analysis</button>
+        <button class="tab-btn" data-tab="tab-phase3">03 / Buyer's Guide</button>
+        <button class="tab-btn" data-tab="tab-rubric">04 / Self-Assessment Rubric</button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PHASE 1 -->
+    <!-- ============================================================ -->
+    <section class="tab-panel active" id="tab-phase1">
+        <div class="section-header">
+            <h2>Phase 1: Core Concepts</h2>
+            <p>Conduct independent research to answer the following technical questions. Use your own words and be precise.</p>
+        </div>
+
+        <!-- Q1 -->
+        <div class="question-block">
+            <label>1. Processors: While modern mobile processors rival laptops, they still face constraints. Explain the limitations of mobile CPUs regarding size, heat dissipation, and energy consumption.</label>
+            <textarea id="p1-q1" data-autosave placeholder="Enter your analysis here..."></textarea>
+            
+            <div class="source-section">
+                <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                <div class="source-methods">
+                    <div class="method-box">
+                        <div class="method-header">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            Method A: Web Search
+                        </div>
+                        <div class="method-fields">
+                            <div class="source-field">
+                                <label>Search Terms</label>
+                                <input type="text" id="p1-q1-web-terms" data-autosave placeholder="e.g., mobile CPU limits">
+                            </div>
+                            <div class="source-field">
+                                <label>Search Tool</label>
+                                <input type="text" id="p1-q1-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                            </div>
+                            <div class="source-field">
+                                <label>URL Found</label>
+                                <input type="text" id="p1-q1-web-url" data-autosave placeholder="https://...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="method-divider">OR</div>
+                    
+                    <div class="method-box">
+                        <div class="method-header">
+                            <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                            Method B: AI Prompt
+                        </div>
+                        <div class="method-fields">
+                            <div class="source-field">
+                                <label>AI Tool Used</label>
+                                <input type="text" id="p1-q1-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                            </div>
+                            <div class="source-field">
+                                <label>AI Prompt</label>
+                                <input type="text" id="p1-q1-ai-prompt" data-autosave placeholder="e.g., Explain mobile CPU limits...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-block">
+            <label>2. Sensors: Identify and explain the function of at least four sensors present in contemporary smartphones.</label>
+            <textarea id="p1-q2" data-autosave placeholder="1. ...&#10;2. ...&#10;3. ...&#10;4. ..."></textarea>
+            
+            <div class="source-section">
+                <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                <div class="source-methods">
+                    <div class="method-box">
+                        <div class="method-header">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            Method A: Web Search
+                        </div>
+                        <div class="method-fields">
+                            <div class="source-field">
+                                <label>Search Terms</label>
+                                <input type="text" id="p1-q2-web-terms" data-autosave placeholder="e.g., smartphone sensors list">
+                            </div>
+                            <div class="source-field">
+                                <label>Search Tool</label>
+                                <input type="text" id="p1-q2-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                            </div>
+                            <div class="source-field">
+                                <label>URL Found</label>
+                                <input type="text" id="p1-q2-web-url" data-autosave placeholder="https://...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="method-divider">OR</div>
+                    
+                    <div class="method-box">
+                        <div class="method-header">
+                            <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                            Method B: AI Prompt
+                        </div>
+                        <div class="method-fields">
+                            <div class="source-field">
+                                <label>AI Tool Used</label>
+                                <input type="text" id="p1-q2-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                            </div>
+                            <div class="source-field">
+                                <label>AI Prompt</label>
+                                <input type="text" id="p1-q2-ai-prompt" data-autosave placeholder="e.g., List and explain 4 phone sensors...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-block">
+            <label>3. Connectivity: List at least three wireless connection standards used by mobile devices. Explain the specific use case for each.</label>
+            <textarea id="p1-q3" data-autosave placeholder="Enter your analysis here..."></textarea>
+            
+            <div class="source-section">
+                <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                <div class="source-methods">
+                    <div class="method-box">
+                        <div class="method-header">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            Method A: Web Search
+                        </div>
+                        <div class="method-fields">
+                            <div class="source-field">
+                                <label>Search Terms</label>
+                                <input type="text" id="p1-q3-web-terms" data-autosave placeholder="e.g., mobile wireless standards">
+                            </div>
+                            <div class="source-field">
+                                <label>Search Tool</label>
+                                <input type="text" id="p1-q3-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                            </div>
+                            <div class="source-field">
+                                <label>URL Found</label>
+                                <input type="text" id="p1-q3-web-url" data-autosave placeholder="https://...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="method-divider">OR</div>
+                    
+                    <div class="method-box">
+                        <div class="method-header">
+                            <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                            Method B: AI Prompt
+                        </div>
+                        <div class="method-fields">
+                            <div class="source-field">
+                                <label>AI Tool Used</label>
+                                <input type="text" id="p1-q3-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                            </div>
+                            <div class="source-field">
+                                <label>AI Prompt</label>
+                                <input type="text" id="p1-q3-ai-prompt" data-autosave placeholder="e.g., Explain Wi-Fi vs Bluetooth vs NFC...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-block">
+            <label>4. Displays: Describe the most common touchscreen technologies. How do they differ in terms of user interaction and display quality?</label>
+            <textarea id="p1-q4" data-autosave placeholder="Enter your analysis here..."></textarea>
+            
+            <div class="source-section">
+                <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                <div class="source-methods">
+                    <div class="method-box">
+                        <div class="method-header">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            Method A: Web Search
+                        </div>
+                        <div class="method-fields">
+                            <div class="source-field">
+                                <label>Search Terms</label>
+                                <input type="text" id="p1-q4-web-terms" data-autosave placeholder="e.g., touchscreen technologies">
+                            </div>
+                            <div class="source-field">
+                                <label>Search Tool</label>
+                                <input type="text" id="p1-q4-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                            </div>
+                            <div class="source-field">
+                                <label>URL Found</label>
+                                <input type="text" id="p1-q4-web-url" data-autosave placeholder="https://...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="method-divider">OR</div>
+                    
+                    <div class="method-box">
+                        <div class="method-header">
+                            <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                            Method B: AI Prompt
+                        </div>
+                        <div class="method-fields">
+                            <div class="source-field">
+                                <label>AI Tool Used</label>
+                                <input type="text" id="p1-q4-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                            </div>
+                            <div class="source-field">
+                                <label>AI Prompt</label>
+                                <input type="text" id="p1-q4-ai-prompt" data-autosave placeholder="e.g., Compare LCD vs OLED vs AMOLED...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-block">
+            <label>5. Energy Efficiency: Why is low power consumption a critical engineering constraint for mobile devices? What are the consequences of poor efficiency?</label>
+            <textarea id="p1-q5" data-autosave placeholder="Enter your analysis here..."></textarea>
+            
+            <div class="source-section">
+                <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                <div class="source-methods">
+                    <div class="method-box">
+                        <div class="method-header">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            Method A: Web Search
+                        </div>
+                        <div class="method-fields">
+                            <div class="source-field">
+                                <label>Search Terms</label>
+                                <input type="text" id="p1-q5-web-terms" data-autosave placeholder="e.g., mobile power efficiency">
+                            </div>
+                            <div class="source-field">
+                                <label>Search Tool</label>
+                                <input type="text" id="p1-q5-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                            </div>
+                            <div class="source-field">
+                                <label>URL Found</label>
+                                <input type="text" id="p1-q5-web-url" data-autosave placeholder="https://...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="method-divider">OR</div>
+                    
+                    <div class="method-box">
+                        <div class="method-header">
+                            <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                            Method B: AI Prompt
+                        </div>
+                        <div class="method-fields">
+                            <div class="source-field">
+                                <label>AI Tool Used</label>
+                                <input type="text" id="p1-q5-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                            </div>
+                            <div class="source-field">
+                                <label>AI Prompt</label>
+                                <input type="text" id="p1-q5-ai-prompt" data-autosave placeholder="e.g., Why is battery efficiency critical...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-block">
+            <label>6. Software: Define Mobile Operating System (OS) and Application (App). Why must mobile software be specifically optimized for the hardware?</label>
+            <textarea id="p1-q6" data-autosave placeholder="Enter your analysis here..."></textarea>
+            
+            <div class="source-section">
+                <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                <div class="source-methods">
+                    <div class="method-box">
+                        <div class="method-header">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            Method A: Web Search
+                        </div>
+                        <div class="method-fields">
+                            <div class="source-field">
+                                <label>Search Terms</label>
+                                <input type="text" id="p1-q6-web-terms" data-autosave placeholder="e.g., mobile OS vs app optimization">
+                            </div>
+                            <div class="source-field">
+                                <label>Search Tool</label>
+                                <input type="text" id="p1-q6-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                            </div>
+                            <div class="source-field">
+                                <label>URL Found</label>
+                                <input type="text" id="p1-q6-web-url" data-autosave placeholder="https://...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="method-divider">OR</div>
+                    
+                    <div class="method-box">
+                        <div class="method-header">
+                            <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                            Method B: AI Prompt
+                        </div>
+                        <div class="method-fields">
+                            <div class="source-field">
+                                <label>AI Tool Used</label>
+                                <input type="text" id="p1-q6-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                            </div>
+                            <div class="source-field">
+                                <label>AI Prompt</label>
+                                <input type="text" id="p1-q6-ai-prompt" data-autosave placeholder="e.g., Define mobile OS and app...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PHASE 2 -->
+    <!-- ============================================================ -->
+    <section class="tab-panel" id="tab-phase2">
+        <div class="section-header">
+            <h2>Phase 2: Market Analysis</h2>
+            <p>Investigate the broader technology ecosystem. Provide specific examples and evidence to support your findings.</p>
+        </div>
+
+        <div class="group-box">
+            <div class="group-title">2.1 Alternative Operating Systems</div>
+            <p class="hint" style="margin-bottom:1.5rem;">Research two mobile Operating Systems that are <b>not</b> Android or iOS.</p>
+
+            <div class="question-block">
+                <label>Alternative OS #1</label>
+                <input type="text" id="p2-os1-name" data-autosave placeholder="Name of the OS" style="margin-bottom: 1rem;">
+                <label>Hardware Manufacturer / Specific Models</label>
+                <input type="text" id="p2-os1-brand" data-autosave placeholder="e.g., Huawei Mate 60, Nokia 6300 4G" style="margin-bottom: 1rem;">
+                <label>Features, Purpose, and Target Audience</label>
+                <textarea id="p2-os1-features" data-autosave placeholder="Is it open-source? Focused on privacy? Built for basic phones?"></textarea>
+                
+                <div class="source-section">
+                    <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                    <div class="source-methods">
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                                Method A: Web Search
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>Search Terms</label>
+                                    <input type="text" id="p2-os1-web-terms" data-autosave placeholder="e.g., HarmonyOS features">
+                                </div>
+                                <div class="source-field">
+                                    <label>Search Tool</label>
+                                    <input type="text" id="p2-os1-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                                </div>
+                                <div class="source-field">
+                                    <label>URL Found</label>
+                                    <input type="text" id="p2-os1-web-url" data-autosave placeholder="https://...">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="method-divider">OR</div>
+                        
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                                Method B: AI Prompt
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>AI Tool Used</label>
+                                    <input type="text" id="p2-os1-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                                </div>
+                                <div class="source-field">
+                                    <label>AI Prompt</label>
+                                    <input type="text" id="p2-os1-ai-prompt" data-autosave placeholder="e.g., Summarize HarmonyOS target audience...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="question-block">
+                <label>Alternative OS #2</label>
+                <input type="text" id="p2-os2-name" data-autosave placeholder="Name of the OS" style="margin-bottom: 1rem;">
+                <label>Hardware Manufacturer / Specific Models</label>
+                <input type="text" id="p2-os2-brand" data-autosave placeholder="e.g., Huawei Mate 60, Nokia 6300 4G" style="margin-bottom: 1rem;">
+                <label>Features, Purpose, and Target Audience</label>
+                <textarea id="p2-os2-features" data-autosave placeholder="Is it open-source? Focused on privacy? Built for basic phones?"></textarea>
+                
+                <div class="source-section">
+                    <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                    <div class="source-methods">
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                                Method A: Web Search
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>Search Terms</label>
+                                    <input type="text" id="p2-os2-web-terms" data-autosave placeholder="e.g., KaiOS features">
+                                </div>
+                                <div class="source-field">
+                                    <label>Search Tool</label>
+                                    <input type="text" id="p2-os2-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                                </div>
+                                <div class="source-field">
+                                    <label>URL Found</label>
+                                    <input type="text" id="p2-os2-web-url" data-autosave placeholder="https://...">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="method-divider">OR</div>
+                        
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                                Method B: AI Prompt
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>AI Tool Used</label>
+                                    <input type="text" id="p2-os2-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                                </div>
+                                <div class="source-field">
+                                    <label>AI Prompt</label>
+                                    <input type="text" id="p2-os2-ai-prompt" data-autosave placeholder="e.g., Explain KaiOS and its users...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="group-box">
+            <div class="group-title">2.2 Alternative App Distribution</div>
+            
+            <div class="question-block">
+                <label>Name of an alternative App Store (not Google Play or App Store)</label>
+                <input type="text" id="p2-store-name" data-autosave placeholder="e.g., F-Droid, Amazon Appstore, Samsung Galaxy Store" style="margin-bottom: 1rem;">
+                <label>Analysis of Existence, Security Risks, and Benefits</label>
+                <textarea id="p2-store-analysis" data-autosave placeholder="Why does it exist? What are the trade-offs regarding privacy and malware?"></textarea>
+                
+                <div class="source-section">
+                    <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                    <div class="source-methods">
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                                Method A: Web Search
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>Search Terms</label>
+                                    <input type="text" id="p2-store-web-terms" data-autosave placeholder="e.g., F-Droid security risks">
+                                </div>
+                                <div class="source-field">
+                                    <label>Search Tool</label>
+                                    <input type="text" id="p2-store-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                                </div>
+                                <div class="source-field">
+                                    <label>URL Found</label>
+                                    <input type="text" id="p2-store-web-url" data-autosave placeholder="https://...">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="method-divider">OR</div>
+                        
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                                Method B: AI Prompt
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>AI Tool Used</label>
+                                    <input type="text" id="p2-store-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                                </div>
+                                <div class="source-field">
+                                    <label>AI Prompt</label>
+                                    <input type="text" id="p2-store-ai-prompt" data-autosave placeholder="e.g., Analyze risks of alternative app stores...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="group-box">
+            <div class="group-title">2.3 Hardware: Batteries & Repairability</div>
+            
+            <div class="question-block">
+                <label>Technical difference between Li-Ion and Li-Po batteries</label>
+                <textarea id="p2-batt-types" data-autosave placeholder="Compare construction, form factor, and typical usage."></textarea>
+                
+                <div class="source-section">
+                    <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                    <div class="source-methods">
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                                Method A: Web Search
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>Search Terms</label>
+                                    <input type="text" id="p2-batt-types-web-terms" data-autosave placeholder="e.g., Li-Ion vs Li-Po">
+                                </div>
+                                <div class="source-field">
+                                    <label>Search Tool</label>
+                                    <input type="text" id="p2-batt-types-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                                </div>
+                                <div class="source-field">
+                                    <label>URL Found</label>
+                                    <input type="text" id="p2-batt-types-web-url" data-autosave placeholder="https://...">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="method-divider">OR</div>
+                        
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                                Method B: AI Prompt
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>AI Tool Used</label>
+                                    <input type="text" id="p2-batt-types-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                                </div>
+                                <div class="source-field">
+                                    <label>AI Prompt</label>
+                                    <input type="text" id="p2-batt-types-ai-prompt" data-autosave placeholder="e.g., Compare Li-Ion and Li-Po batteries...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question-block">
+                <label>Capacity Analysis (mAh)</label>
+                <textarea id="p2-batt-mah" data-autosave placeholder="Compare the battery capacity of a budget phone vs. a flagship phone. Provide specific mAh examples."></textarea>
+                
+                <div class="source-section">
+                    <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                    <div class="source-methods">
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                                Method A: Web Search
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>Search Terms</label>
+                                    <input type="text" id="p2-batt-mah-web-terms" data-autosave placeholder="e.g., budget vs flagship battery mAh">
+                                </div>
+                                <div class="source-field">
+                                    <label>Search Tool</label>
+                                    <input type="text" id="p2-batt-mah-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                                </div>
+                                <div class="source-field">
+                                    <label>URL Found</label>
+                                    <input type="text" id="p2-batt-mah-web-url" data-autosave placeholder="https://...">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="method-divider">OR</div>
+                        
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                                Method B: AI Prompt
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>AI Tool Used</label>
+                                    <input type="text" id="p2-batt-mah-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                                </div>
+                                <div class="source-field">
+                                    <label>AI Prompt</label>
+                                    <input type="text" id="p2-batt-mah-ai-prompt" data-autosave placeholder="e.g., Give examples of mAh in cheap vs expensive phones...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <label>Repairability (iFixit Score)</label>
+                <textarea id="p2-rep-compare" data-autosave placeholder="Compare a high-repairability device (e.g., Fairphone) with a low-repairability device. What can a user fix at home? What requires a technician?"></textarea>
+                
+                <div class="source-section">
+                    <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                    <div class="source-methods">
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                                Method A: Web Search
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>Search Terms</label>
+                                    <input type="text" id="p2-rep-web-terms" data-autosave placeholder="e.g., Fairphone iFixit score">
+                                </div>
+                                <div class="source-field">
+                                    <label>Search Tool</label>
+                                    <input type="text" id="p2-rep-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                                </div>
+                                <div class="source-field">
+                                    <label>URL Found</label>
+                                    <input type="text" id="p2-rep-web-url" data-autosave placeholder="https://...">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="method-divider">OR</div>
+                        
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                                Method B: AI Prompt
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>AI Tool Used</label>
+                                    <input type="text" id="p2-rep-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                                </div>
+                                <div class="source-field">
+                                    <label>AI Prompt</label>
+                                    <input type="text" id="p2-rep-ai-prompt" data-autosave placeholder="e.g., Compare Fairphone vs iPhone repairability...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="group-box">
+            <div class="group-title">2.4 Ecosystems & Market Tiers</div>
+
+            <div class="question-block">
+                <label>Ecosystem Compatibility</label>
+                <textarea id="p2-rel-eco" data-autosave placeholder="Define 'ecosystem' in this context. Compare the Apple ecosystem with the Android/Google ecosystem."></textarea>
+                
+                <div class="source-section">
+                    <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                    <div class="source-methods">
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                                Method A: Web Search
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>Search Terms</label>
+                                    <input type="text" id="p2-eco-web-terms" data-autosave placeholder="e.g., Apple vs Android ecosystem">
+                                </div>
+                                <div class="source-field">
+                                    <label>Search Tool</label>
+                                    <input type="text" id="p2-eco-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                                </div>
+                                <div class="source-field">
+                                    <label>URL Found</label>
+                                    <input type="text" id="p2-eco-web-url" data-autosave placeholder="https://...">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="method-divider">OR</div>
+                        
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                                Method B: AI Prompt
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>AI Tool Used</label>
+                                    <input type="text" id="p2-eco-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                                </div>
+                                <div class="source-field">
+                                    <label>AI Prompt</label>
+                                    <input type="text" id="p2-eco-ai-prompt" data-autosave placeholder="e.g., Explain the difference between Apple and Google ecosystems...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <label>Budget vs. Flagship Hardware Comparison</label>
+                <textarea id="p2-range" data-autosave placeholder="Compare a device under €200 with one over €1000. Focus on processors, camera systems, and display technology."></textarea>
+                
+                <div class="source-section">
+                    <div class="source-section-title">📚 Source Tracking (Fill Web Search OR AI)</div>
+                    <div class="source-methods">
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                                Method A: Web Search
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>Search Terms</label>
+                                    <input type="text" id="p2-range-web-terms" data-autosave placeholder="e.g., budget vs flagship phone specs">
+                                </div>
+                                <div class="source-field">
+                                    <label>Search Tool</label>
+                                    <input type="text" id="p2-range-web-tool" data-autosave placeholder="Google / Bing / DuckDuckGo">
+                                </div>
+                                <div class="source-field">
+                                    <label>URL Found</label>
+                                    <input type="text" id="p2-range-web-url" data-autosave placeholder="https://...">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="method-divider">OR</div>
+                        
+                        <div class="method-box">
+                            <div class="method-header">
+                                <svg viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58s9.14-3.47 12.65 0L21 3v7.12zM12.5 8v4.25l3.5 2.08-.75 1.25-4.25-2.5V8h1.5z"/></svg>
+                                Method B: AI Prompt
+                            </div>
+                            <div class="method-fields">
+                                <div class="source-field">
+                                    <label>AI Tool Used</label>
+                                    <input type="text" id="p2-range-ai-tool" data-autosave placeholder="ChatGPT / Gemini / Claude">
+                                </div>
+                                <div class="source-field">
+                                    <label>AI Prompt</label>
+                                    <input type="text" id="p2-range-ai-prompt" data-autosave placeholder="e.g., Compare specs of a 200€ phone vs a 1000€ phone...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PHASE 3 -->
+    <!-- ============================================================ -->
+    <section class="tab-panel" id="tab-phase3">
+        <div class="section-header">
+            <h2>Phase 3: Buyer's Guide (Flowchart)</h2>
+            <p>Create a functional flowchart to guide consumers toward the right smartphone based on their specific needs.</p>
+        </div>
+
+        <div class="logo-grid">
+            <div class="logo-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Android_logo_2019.svg/512px-Android_logo_2019.svg.png" alt="Android">
+                <span>Android Ecosystem</span>
+            </div>
+            <div class="logo-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/512px-Apple_logo_black.svg.png" alt="Apple">
+                <span>iOS Ecosystem</span>
+            </div>
+            <div class="logo-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/IFixit_Logo.svg/512px-IFixit_Logo.svg.png" alt="iFixit">
+                <span>Repairability</span>
+            </div>
+            <div class="logo-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Fairphone_Logo.svg/512px-Fairphone_Logo.svg.png" alt="Fairphone">
+                <span>Sustainability</span>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <label>Tool Required: draw.io (diagrams.net)</label>
+            <p class="hint">draw.io is free, requires no account, and processes entirely in your browser. You will export your final diagram as a PNG or PDF.</p>
+            <a href="https://app.diagrams.net/" target="_blank" rel="noopener" class="btn-link">Launch draw.io →</a>
+        </div>
+
+        <div class="question-block" style="margin-top:2rem;">
+            <label>Suggested Devices Shortlist (Use these for your flowchart!)</label>
+            <p class="hint">Here are 10 real-world devices spanning different profiles. Use this table to find the perfect match for your flowchart paths.</p>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Device Profile</th>
+                            <th>Model</th>
+                            <th>Price</th>
+                            <th>Performance / Cooling</th>
+                            <th>Display</th>
+                            <th>Camera / Video</th>
+                            <th>Battery</th>
+                            <th>Reliability / Software</th>
+                            <th>Repairability</th>
+                            <th>Durability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge badge-high">Gamer / Creator</span></td>
+                            <td><strong>ASUS ROG Phone 8</strong></td>
+                            <td>€1,100</td>
+                            <td>Top-tier / Active Cooler</td>
+                            <td>165Hz AMOLED</td>
+                            <td>50MP / 8K Video</td>
+                            <td>5500 mAh</td>
+                            <td>High / 2-3 yrs OS</td>
+                            <td><span class="badge badge-low">Low</span></td>
+                            <td>IP68 (Water/Dust)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">Gamer / Creator</span></td>
+                            <td><strong>iPhone 15 Pro Max</strong></td>
+                            <td>€1,500</td>
+                            <td>Top-tier / Titanium</td>
+                            <td>120Hz OLED</td>
+                            <td>48MP / ProRes Video</td>
+                            <td>4441 mAh</td>
+                            <td>Excellent / 5+ yrs OS</td>
+                            <td><span class="badge badge-med">Medium</span></td>
+                            <td>Titanium / IP68</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">Gamer / Creator</span></td>
+                            <td><strong>Samsung S24 Ultra</strong></td>
+                            <td>€1,400</td>
+                            <td>Top-tier / Vapor Chamber</td>
+                            <td>120Hz AMOLED</td>
+                            <td>200MP / 8K Video</td>
+                            <td>5000 mAh</td>
+                            <td>Excellent / 7 yrs OS</td>
+                            <td><span class="badge badge-med">Medium</span></td>
+                            <td>Titanium / IP68</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">Senior / Simple</span></td>
+                            <td><strong>Doro 8100</strong></td>
+                            <td>€220</td>
+                            <td>Basic / Simple UI</td>
+                            <td>6.1" HD+</td>
+                            <td>13MP / Basic Video</td>
+                            <td>3000 mAh</td>
+                            <td>Good / 2 yrs OS</td>
+                            <td><span class="badge badge-high">High</span></td>
+                            <td>Drop-tested</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">Senior / Simple</span></td>
+                            <td><strong>Samsung Galaxy A15</strong></td>
+                            <td>€180</td>
+                            <td>Mid-range / No cooling</td>
+                            <td>90Hz AMOLED</td>
+                            <td>50MP / 1080p</td>
+                            <td>5000 mAh</td>
+                            <td>Good / 4 yrs OS</td>
+                            <td><span class="badge badge-med">Medium</span></td>
+                            <td>Plastic / No IP</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">Senior / Simple</span></td>
+                            <td><strong>iPhone SE (2022)</strong></td>
+                            <td>€500</td>
+                            <td>High / Simple UI</td>
+                            <td>4.7" LCD</td>
+                            <td>12MP / 4K Video</td>
+                            <td>2018 mAh</td>
+                            <td>Excellent / 5 yrs OS</td>
+                            <td><span class="badge badge-high">High</span></td>
+                            <td>Glass / IP67</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">Eco-Conscious</span></td>
+                            <td><strong>Fairphone 5</strong></td>
+                            <td>€700</td>
+                            <td>Mid-range / Standard</td>
+                            <td>90Hz OLED</td>
+                            <td>50MP / 4K Video</td>
+                            <td>4200 mAh (Swappable)</td>
+                            <td>Good / 8 yrs OS</td>
+                            <td><span class="badge badge-high">10/10 (iFixit)</span></td>
+                            <td>Modular / IP55</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">Eco-Conscious</span></td>
+                            <td><strong>Google Pixel 8</strong></td>
+                            <td>€800</td>
+                            <td>High / AI optimized</td>
+                            <td>120Hz OLED</td>
+                            <td>50MP / 4K Video</td>
+                            <td>4575 mAh</td>
+                            <td>Excellent / 7 yrs OS</td>
+                            <td><span class="badge badge-high">High</span></td>
+                            <td>Gorilla Glass / IP68</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">Eco-Conscious</span></td>
+                            <td><strong>Shiftphone 8</strong></td>
+                            <td>€600</td>
+                            <td>Mid-range / Standard</td>
+                            <td>120Hz AMOLED</td>
+                            <td>50MP / 4K Video</td>
+                            <td>3850 mAh (Swappable)</td>
+                            <td>Good / 5+ yrs OS</td>
+                            <td><span class="badge badge-high">9/10 (Modular)</span></td>
+                            <td>Modular / IP66</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-high">Eco-Conscious</span></td>
+                            <td><strong>Teracube 2e</strong></td>
+                            <td>€300</td>
+                            <td>Basic / Standard</td>
+                            <td>6.1" HD+</td>
+                            <td>13MP / 1080p</td>
+                            <td>4000 mAh (Swappable)</td>
+                            <td>Good / 4 yrs OS</td>
+                            <td><span class="badge badge-high">High</span></td>
+                            <td>Eco-plastic / Drop tested</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="question-block" style="margin-top:2rem;">
+            <label>Required Flowchart Structure</label>
+            <p style="margin-bottom:1rem; color:var(--text-muted);">Your diagram must begin with a decision node and branch out to recommend specific devices for the following user profiles:</p>
+            <ul style="margin-left:1.5rem; color:var(--text-main); font-size:0.95rem; line-height:1.8;">
+                <li><b>Profile A (Gamer/Creator):</b> Prioritizes high performance, large displays, and cooling.</li>
+                <li><b>Profile B (Senior User):</b> Prioritizes simplicity, reliability, and battery life.</li>
+                <li><b>Profile C (Eco-Conscious):</b> Prioritizes repairability and software longevity.</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <label>Execution Steps</label>
+            <ol style="margin-left:1.5rem; color:var(--text-muted); font-size:0.95rem; line-height:1.8; margin-bottom:1.5rem;">
+                <li>Open draw.io and select "Device" to save locally.</li>
+                <li>Drag a <b>Diamond</b> shape to act as your starting question (e.g., "What is your primary use?").</li>
+                <li>Use <b>Arrows</b> to connect the diamond to different <b>Rectangles</b> representing the paths.</li>
+                <li>In the final rectangles, insert the specific phone model recommendation from the table above, and a one-sentence justification based on your Phase 2 research.</li>
+                <li>Export via <b>File > Export as > PNG</b>. Name it: <code>BuyersGuide_YourName.png</code>.</li>
+            </ol>
+        </div>
+
+        <div class="checklist">
+            <strong>Submission Checklist:</strong>
+            <ul>
+                <li>Clear starting node.</li>
+                <li>At least two decision diamonds with labeled Yes/No pathways.</li>
+                <li>All three user profiles represented.</li>
+                <li>Specific, real-world phone models listed from the shortlist.</li>
+                <li>Brief, evidence-based justification for each recommendation.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SELF-ASSESSMENT RUBRIC -->
+    <!-- ============================================================ -->
+    <section class="tab-panel" id="tab-rubric">
+        <div class="section-header">
+            <h2>Self-Assessment & Evaluation Rubric</h2>
+            <p>Review your work against the criteria below. Select the level that best describes your project. This assessment will be included in your final PDF submission.</p>
+        </div>
+
+        <div class="table-responsive">
+            <table class="rubric-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Criteria & LOMLOE Mapping</th>
+                        <th style="width: 23.3%;">Excellent (4)</th>
+                        <th style="width: 23.3%;">Good (3)</th>
+                        <th style="width: 23.3%;">Needs Improvement (1-2)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="rubric-step">Step 1: Core Concepts Research</span>
+                            <span class="rubric-criteria">CDIGI-2.2</span>
+                            <span class="rubric-desc">Searches, selects, and archives relevant information from digital environments.</span>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">All technical concepts are accurately explained with precise vocabulary. All questions answered thoroughly.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s1" value="Excellent" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s1"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Most concepts are accurate. Minor factual errors or lack of depth in 1-2 areas.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s1" value="Good" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s1"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Frequent inaccuracies. Superficial answers. Vocabulary is weak or incorrect.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s1" value="Needs Improvement" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s1"></span>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <span class="rubric-step">Step 2: Market Analysis</span>
+                            <span class="rubric-criteria">CDIGI-1.1 & 1.3</span>
+                            <span class="rubric-desc">Connects devices/networks and identifies technical solutions (batteries, repairability) with a proactive attitude.</span>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Deep, accurate analysis of OS, batteries, repairability, and market tiers. Provides specific real-world examples for all points.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s2" value="Excellent" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s2"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Good analysis, but missing some specific examples or lacks depth in 1-2 areas.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s2" value="Good" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s2"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Superficial analysis. Misses key topics. Few or no real-world examples.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s2" value="Needs Improvement" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s2"></span>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="rubric-step">Step 3: Buyer's Guide Flowchart</span>
+                            <span class="rubric-criteria">CDIGI-2.3</span>
+                            <span class="rubric-desc">Creates, programs, and integrates digital content (flowchart) creatively using appropriate tools.</span>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Flowchart is flawlessly logical. All branches lead to a justified, real-world device from the shortlist. Clear and professional design.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s3" value="Excellent" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s3"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Flowchart is mostly logical. Minor errors in branching or justifications. Acceptable design.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s3" value="Good" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s3"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Flowchart is confusing or incomplete. Missing profiles or random recommendations without justification.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s3" value="Needs Improvement" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s3"></span>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="rubric-step">Step 4: Sources & Ethics</span>
+                            <span class="rubric-criteria">CDIGI-4.1</span>
+                            <span class="rubric-desc">Makes ethical use of data, respecting privacy, copyright, and properly citing sources (Web/AI).</span>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">All source fields are filled. Either the Web Search OR the AI Prompt section is correctly completed for every question. No plagiarism.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s4" value="Excellent" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s4"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Most sources are cited. Minor issues with missing URLs or incomplete AI prompts.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s4" value="Good" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s4"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Many source fields are empty or poorly documented. Risk of plagiarism.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s4" value="Needs Improvement" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s4"></span>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="rubric-step">Step 5: Sustainability & Critical Thinking</span>
+                            <span class="rubric-criteria">CDIGI-4.4</span>
+                            <span class="rubric-desc">Analyzes the need for responsible use of technology, considering criteria of accessibility and sustainability.</span>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Excellent analysis of repairability, ecosystems, and market tiers. Strong justification for the "Eco" profile.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s5" value="Excellent" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s5"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Good analysis, but could go deeper into the trade-offs (e.g., price vs. repairability).</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s5" value="Good" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s5"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="rubric-descriptor">Lacks critical thinking. Repairability and sustainability are barely addressed.</span>
+                            <div class="rubric-radio-group">
+                                <label class="rubric-option">
+                                    <input type="radio" name="rubric-s5" value="Needs Improvement" data-autosave-radio>
+                                    <span class="checkmark"></span>
+                                </label>
+                                <span class="rubric-label-text">Select</span>
+                                <span class="print-radio-indicator" data-radio-name="rubric-s5"></span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- BOTTOM NAVIGATION CONTROLS -->
+    <div class="bottom-controls">
+        <button class="nav-btn" id="btnBack" style="visibility: hidden;">
+            &larr; Back
+        </button>
+        <button class="nav-btn primary" id="btnNext">
+            Next &rarr;
+        </button>
+    </div>
+
+</div>
+
+<!-- EXPORT SECTION AT THE VERY BOTTOM -->
+<div class="export-section">
+    <button class="export-btn" onclick="window.print()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Export Final Document to PDF
+    </button>
+    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+        Make sure you have completed all tabs before exporting. Hidden tabs will be included in the PDF.
+    </p>
+</div>
+
+<script>
+(function () {
+    "use strict";
+
+    const STORAGE_KEY = "mobileTechInvestigators_v11";
+    const saveStatus = document.getElementById("saveStatus");
+    const saveText = document.getElementById("saveText");
+    const btnBack = document.getElementById("btnBack");
+    const btnNext = document.getElementById("btnNext");
+    let saveTimeout = null;
+
+    /* ---------- Tab State ---------- */
+    const tabIds = ['tab-phase1', 'tab-phase2', 'tab-phase3', 'tab-rubric'];
+    let currentTabIndex = 0;
+
+    /* ---------- Autosave ---------- */
+    function collectData() {
+        const data = { texts: {}, radios: {} };
+        
+        // Save Text Inputs
+        document.querySelectorAll("input[type='text'][data-autosave], textarea[data-autosave]").forEach(function (el) {
+            data.texts[el.id] = el.value;
+        });
+
+        // Save Radio Buttons
+        document.querySelectorAll("input[type='radio'][data-autosave-radio]:checked").forEach(function (el) {
+            data.radios[el.name] = el.value;
+        });
+
+        return data;
+    }
+
+    function saveNow() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+            showSavedIndicator();
+        } catch (e) {
+            console.warn("Could not save:", e);
+        }
+    }
+
+    function debouncedSave() {
+        saveStatus.classList.add("saving");
+        saveText.textContent = "Saving...";
+        
+        clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(saveNow, 400);
+    }
+
+    function showSavedIndicator() {
+        saveStatus.classList.remove("saving");
+        saveText.textContent = "Progress saved securely";
+    }
+
+    /* ---------- Load saved data ---------- */
+    function loadData() {
+        let saved;
+        try {
+            saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        } catch (e) {
+            saved = null;
+        }
+        if (!saved) return;
+
+        // Load Text Inputs
+        if (saved.texts) {
+            document.querySelectorAll("input[type='text'][data-autosave], textarea[data-autosave]").forEach(function (el) {
+                if (saved.texts[el.id] !== undefined) {
+                    el.value = saved.texts[el.id];
+                }
+            });
+        }
+
+        // Load Radio Buttons
+        if (saved.radios) {
+            Object.keys(saved.radios).forEach(function (name) {
+                const val = saved.radios[name];
+                const radio = document.querySelector(`input[type='radio'][name='${name}'][value='${val}']`);
+                if (radio) radio.checked = true;
+            });
+        }
+    }
+
+    /* ---------- Tabs & Navigation ---------- */
+    function updateNavButtons() {
+        if (currentTabIndex === 0) {
+            btnBack.style.visibility = "hidden";
+        } else {
+            btnBack.style.visibility = "visible";
+        }
+
+        if (currentTabIndex === tabIds.length - 1) {
+            btnNext.style.visibility = "hidden";
+        } else {
+            btnNext.style.visibility = "visible";
+        }
+    }
+
+    function switchTab(index) {
+        if (index < 0 || index >= tabIds.length) return;
+        currentTabIndex = index;
+        
+        const targetId = tabIds[currentTabIndex];
+
+        // Update buttons
+        document.querySelectorAll(".tab-btn").forEach(function(btn) {
+            btn.classList.remove("active");
+            if (btn.getAttribute("data-tab") === targetId) {
+                btn.classList.add("active");
+            }
+        });
+
+        // Update panels
+        document.querySelectorAll(".tab-panel").forEach(function(p) {
+            p.classList.remove("active");
+        });
+        document.getElementById(targetId).classList.add("active");
+
+        // Update bottom controls
+        updateNavButtons();
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setupTabs() {
+        const buttons = document.querySelectorAll(".tab-btn");
+        
+        buttons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const targetId = btn.getAttribute("data-tab");
+                const index = tabIds.indexOf(targetId);
+                switchTab(index);
+            });
+        });
+
+        btnBack.addEventListener("click", function() {
+            switchTab(currentTabIndex - 1);
+        });
+
+        btnNext.addEventListener("click", function() {
+            switchTab(currentTabIndex + 1);
+        });
+    }
+
+    /* ---------- Print Handling (Ensure text expands & radios show) ---------- */
+    function setupPrintLogic() {
+        window.addEventListener('beforeprint', function() {
+            
+            // 1. Expand Textareas dynamically to prevent cutoff
+            document.querySelectorAll('textarea').forEach(function(ta) {
+                ta.setAttribute('data-original-height', ta.style.height || '');
+                ta.style.height = 'auto';
+                ta.style.height = ta.scrollHeight + 'px';
+                ta.classList.add('print-expanded');
+            });
+
+            // 2. Handle Rubric Radio Buttons for Print
+            // The CSS hides .rubric-radio-group and shows .print-radio-indicator.
+            // We need to visually check the corresponding indicator.
+            document.querySelectorAll('input[type="radio"]:checked').forEach(function(radio) {
+                const row = radio.closest('tr');
+                if (row) {
+                    const indicators = row.querySelectorAll('.print-radio-indicator');
+                    indicators.forEach(function(ind) {
+                        if (ind.getAttribute('data-radio-name') === radio.name) {
+                            ind.classList.add('checked');
+                        } else {
+                            ind.classList.remove('checked');
+                        }
+                    });
+                }
+            });
+        });
+
+        window.addEventListener('afterprint', function() {
+            // Restore Textareas
+            document.querySelectorAll('textarea').forEach(function(ta) {
+                const originalHeight = ta.getAttribute('data-original-height');
+                ta.style.height = originalHeight;
+                ta.classList.remove('print-expanded');
+                ta.removeAttribute('data-original-height');
+            });
+            
+            // Clean up indicators
+            document.querySelectorAll('.print-radio-indicator').forEach(function(ind) {
+                ind.classList.remove('checked');
+            });
+        });
+    }
+
+    /* ---------- Init ---------- */
+    document.addEventListener("DOMContentLoaded", function () {
+        setupTabs();
+        loadData();
+        setupPrintLogic();
+        updateNavButtons();
+
+        // Attach listeners for text inputs
+        document.querySelectorAll("input[type='text'][data-autosave], textarea[data-autosave]").forEach(function (el) {
+            el.addEventListener("input", debouncedSave);
+            el.addEventListener("change", debouncedSave);
+        });
+
+        // Attach listeners for radio buttons
+        document.querySelectorAll("input[type='radio'][data-autosave-radio]").forEach(function (el) {
+            el.addEventListener("change", debouncedSave);
+        });
+
+        window.addEventListener("beforeunload", saveNow);
+        
+        // Set initial status text
+        saveText.textContent = "Progress saved securely";
+    });
+})();
+</script>
+
+</body>
+</html>
